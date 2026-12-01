@@ -1,0 +1,41 @@
+# définir le système de construction du package
+[build-system]
+# indiquer les dépendances nécessaires à la construction
+requires = ["setuptools>=68"]
+# choisir le backend de construction setuptools
+build-backend = "setuptools.build_meta"
+
+# définir les métadonnées et dépendances du projet
+[project]
+# nom utilisé pour installer le package
+name = "sepsis-ews"
+# version du projet
+version = "1.0.0"
+# résumé de l’objectif du projet
+description = "Alerte précoce de sepsis en réanimation — PhysioNet/CinC Challenge 2019"
+# versions de python acceptées par les métadonnées
+requires-python = ">=3.11,<3.14"
+# fixer les versions des bibliothèques principales
+dependencies = ["numpy==2.3.5", "pandas==2.2.3", "scikit-learn==1.8.0", "matplotlib==3.10.8", "joblib==1.5.3"]
+
+# déclarer les dépendances facultatives
+[project.optional-dependencies]
+# outils de test et de notebook
+dev = ["pytest==9.0.2", "nbformat==5.10.4", "nbconvert==7.17.1", "ipykernel==7.2.0"]
+# alternative de boosting facultative
+lgbm = ["lightgbm==4.6.0"]
+
+# déclarer la commande de lancement installée
+[project.scripts]
+# associer la commande au point d’entrée python
+sepsis-ews = "sepsis_ews.cli:main"
+
+# configurer la recherche des packages
+[tool.setuptools.packages.find]
+# chercher les packages dans le dossier source
+where = ["src"]
+
+# configurer la découverte des tests
+[tool.pytest.ini_options]
+# limiter la recherche des tests au dossier prévu
+testpaths = ["tests"]

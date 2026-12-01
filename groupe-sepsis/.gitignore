@@ -1,0 +1,26 @@
+# secrets
+.env
+*.key
+# données téléchargées et sorties lourdes
+data/raw/
+data/synthetic/
+results/
+*.psv
+*.zip
+*.pkl
+*.joblib
+# environnements / caches
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+node_modules/
+build/
+dist/
+.DS_Store
+results*/
+*.log

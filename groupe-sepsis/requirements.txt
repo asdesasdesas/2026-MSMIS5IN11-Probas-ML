@@ -1,0 +1,23 @@
+# versions utilisées pour les tests avec python trois treize recommandé
+# calcul numérique et tableaux
+numpy==2.3.5
+# manipulation des tableaux de données
+pandas==2.2.3
+# modèles supervisés et métriques
+scikit-learn==1.8.0
+# génération des graphiques
+matplotlib==3.10.8
+# sauvegarde locale des modèles
+joblib==1.5.3
+# exécution des tests automatisés
+pytest==9.0.2
+# lecture et écriture des notebooks
+nbformat==5.10.4
+# exécution et conversion des notebooks
+nbconvert==7.17.1
+# noyau python pour les notebooks
+ipykernel==7.2.0
+# fonctions numériques utilisées par les bibliothèques
+scipy==1.17.0
+# contrôle du nombre de threads des bibliothèques numériques
+threadpoolctl==3.6.0
