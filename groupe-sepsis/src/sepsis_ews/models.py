@@ -1,5 +1,5 @@
 # documenter le rôle de ce module ou de cette méthode
-"""Modèles : baseline gradient boosting (MVP)."""
+"""Modèles : baseline, règle SIRS, baseline logistique, gradient boosting (MVP)."""
 # importer annotations depuis __future__
 from __future__ import annotations
 
@@ -9,6 +9,56 @@ import numpy as np
 import pandas as pd
 # importer histgradientboostingclassifier depuis sklearn ensemble
 from sklearn.ensemble import HistGradientBoostingClassifier
+# importer simpleimputer depuis sklearn impute
+from sklearn.impute import SimpleImputer
+# importer logisticregression depuis sklearn linear_model
+from sklearn.linear_model import LogisticRegression
+# importer make_pipeline depuis sklearn pipeline
+from sklearn.pipeline import make_pipeline
+# importer standardscaler depuis sklearn preprocessing
+from sklearn.preprocessing import StandardScaler
+
+# importer baseline_columns depuis features
+from .features import baseline_columns
+
+
+
+class SirsRule:
+
+    name = "baseline_sirs"
+
+    def fit(self, X, y, **kw):
+        return self
+
+    def score(self, X: pd.DataFrame) -> np.ndarray:
+        return X["sirs_count"].fillna(0).to_numpy(dtype=float)
+
+
+class LogisticBaseline:
+
+    name = "baseline_logreg"
+
+    def __init__(self, seed: int = 0, pos_weight: float = 5.0):
+        self.cols = baseline_columns()
+        self.pos_weight = pos_weight
+        self.pipe = make_pipeline(
+            SimpleImputer(strategy="median", keep_empty_features=True),
+            StandardScaler(),
+            LogisticRegression(max_iter=300, C=0.1, class_weight={0: 1.0, 1: pos_weight}, random_state=seed),
+        )
+
+    def fit(self, X: pd.DataFrame, y, **kw):
+        self.pipe.fit(X[self.cols].to_numpy(), np.asarray(y))
+        return self
+
+    
+    def score(self, X: pd.DataFrame) -> np.ndarray:
+        return self.pipe.predict_proba(X[self.cols].to_numpy())[:, 1]
+
+
+
+
+
 
 
 
